@@ -1,0 +1,36 @@
+appId: com.zhiyi.app
+productName: 指译应用
+executableName: zhiyi
+directories:
+  buildResources: assets
+  output: dist
+files:
+  - out/**
+  - package.json
+extraResources:
+  - from: native/helper/bin/zhiyi-helper.exe
+    to: helper/zhiyi-helper.exe
+  - from: assets/tray
+    to: tray
+asar: true
+npmRebuild: false
+electronLanguages:
+  - zh-CN
+  - en-US
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: assets/icon.ico
+  artifactName: zhiyi-${version}-setup.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 指译应用
+  uninstallDisplayName: 指译应用
+  deleteAppDataOnUninstall: false
+  artifactName: zhiyi-${version}-setup.${ext}
